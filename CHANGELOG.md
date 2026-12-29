@@ -4,20 +4,22 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/).
 
 ## [Non rilasciato]
 
+### Rimosso
+- Immagini dei diagrammi della consegna originale: non corrispondevano più allo schema. Vale `docs/diagramma_er.md`, generato dal database; gli originali restano nella relazione.
+
 ## [1.4.0] - 2026-10-17
 
-### Aggiunto (Fase 3)
+### Aggiunto
 - Audit: tabella `AUDIT_LOG` e trigger su `ASSEGNAZIONE`, `REGISTRO_SERVIZIO` e `RICHIESTA_VARIAZIONE` (utente, istante, valori prima e dopo). In sola lettura, visibile solo all'amministratore; i dati di esempio non vi compaiono.
 - Commenti su tutte le tabelle e colonne (`sql/01_schema/03_commenti.sql`).
 - `docs/dizionario_dati.md` e `docs/diagramma_er.md` (Mermaid), generati dal database con `scripts/genera-documentazione.sh`; la CI verifica che siano allineati.
-- `CONTRIBUTING.md`, modello di pull request e modelli di issue.
 - Test: 65 sui vincoli, sulle procedure e sull'audit; 49 di sicurezza (aggiunto lo scenario amministratore).
 
 ## [1.3.0] - 2026-10-17
 
-### Sicurezza (Fase 2)
+### Sicurezza
 - Tabella `UTENTE_APPLICATIVO`: collega l'utente di database alla persona (volontario, operatore o amministratore).
-- Viste `v_mie_*` per i volontari (solo i propri dati) e `v_volontari_mascherati` per gli operatori (codice fiscale, e-mail e telefono parzialmente oculati).
+- Viste `v_mie_*` per i volontari (solo i propri dati) e `v_volontari_mascherati` per gli operatori (codice fiscale, e-mail e telefono parzialmente oscurati).
 - `inserisci_presenza` accetta solo il volontario collegato all'utente connesso (`-20148`) e rifiuta operatori e utenti non registrati (`-20149`).
 - Test di sicurezza eseguiti con utenti reali (`tests/test_sicurezza.sql`, 38 casi) e nota sul GDPR nel README.
 
@@ -32,7 +34,7 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/).
 - Lint SQL in CI con SQLFluff (`.sqlfluff`, `.sqlfluffignore`).
 - Test di ogni trigger (successo e rifiuto) e delle regole sulle malattie retribuite e non retribuite: da 48 a 57 casi.
 - Verifica automatica che `uninstall.sql` lasci lo schema e i ruoli vuoti e che la reinstallazione riesca (`tests/verifica_schema_vuoto.sql`).
-- Badge e sezione "Esempio d'uso" nel README; roadmap in `docs/ROADMAP.md`.
+- Badge e sezione "Esempio d'uso" nel README.
 
 ### Modificato
 - JOIN esplicite (`INNER JOIN`) nella vista e nelle query di esempio; newline finale in tutti i file SQL.
